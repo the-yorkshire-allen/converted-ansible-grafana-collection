@@ -1,0 +1,88 @@
+{
+  "description": "Execute Ansible role: promtail",
+  "input_method": "stdin",
+  "parameters": {
+    "promtail_version": {
+      "description": "Ansible variable 'promtail_version' (string)",
+      "type": "String",
+      "default": "latest"
+    },
+    "promtail_uninstall": {
+      "description": "Ansible variable 'promtail_uninstall' (boolean)",
+      "type": "Boolean",
+      "default": false
+    },
+    "promtail_http_listen_port": {
+      "description": "Ansible variable 'promtail_http_listen_port' (integer)",
+      "type": "Integer",
+      "default": 9080
+    },
+    "promtail_http_listen_address": {
+      "description": "Ansible variable 'promtail_http_listen_address' (string)",
+      "type": "String",
+      "default": "0.0.0.0"
+    },
+    "promtail_expose_port": {
+      "description": "Ansible variable 'promtail_expose_port' (boolean)",
+      "type": "Boolean",
+      "default": false
+    },
+    "promtail_positions_path": {
+      "description": "Ansible variable 'promtail_positions_path' (string)",
+      "type": "String",
+      "default": "/var/lib/promtail"
+    },
+    "promtail_runtime_mode": {
+      "description": "Ansible variable 'promtail_runtime_mode' (string)",
+      "type": "String",
+      "default": "acl"
+    },
+    "promtail_extra_flags": {
+      "description": "Ansible variable 'promtail_extra_flags' (list)",
+      "type": "Array[Data]",
+      "default": []
+    },
+    "promtail_user_append_groups": {
+      "description": "Ansible variable 'promtail_user_append_groups' (list)",
+      "type": "Array[Data]",
+      "default": [
+        "systemd-journal"
+      ]
+    },
+    "promtail_download_url_rpm": {
+      "description": "Ansible variable 'promtail_download_url_rpm' (string)",
+      "type": "String",
+      "default": "https://github.com/grafana/loki/releases/download/v{{ promtail_version }}/promtail-{{ promtail_version }}.{{ __promtail_arch }}.rpm"
+    },
+    "promtail_download_url_deb": {
+      "description": "Ansible variable 'promtail_download_url_deb' (string)",
+      "type": "String",
+      "default": "https://github.com/grafana/loki/releases/download/v{{ promtail_version }}/promtail_{{ promtail_version }}_{{ __promtail_arch }}.deb"
+    },
+    "promtail_server": {
+      "description": "Ansible variable 'promtail_server' (dict)",
+      "type": "Hash",
+      "default": {
+        "http_listen_port": "{{ promtail_http_listen_port }}",
+        "http_listen_address": "{{ promtail_http_listen_address }}"
+      }
+    },
+    "promtail_positions": {
+      "description": "Ansible variable 'promtail_positions' (dict)",
+      "type": "Hash",
+      "default": {
+        "filename": "{{ promtail_positions_path }}/positions.yaml"
+      }
+    },
+    "promtail_clients": {
+      "description": "Ansible variable 'promtail_clients' (list)",
+      "type": "Array[Data]",
+      "default": []
+    },
+    "promtail_scrape_configs": {
+      "description": "Ansible variable 'promtail_scrape_configs' (list)",
+      "type": "Array[Data]",
+      "default": []
+    }
+  }
+}

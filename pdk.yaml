@@ -1,0 +1,3 @@
+---
+ignore:
+- lib/puppet_x/ansible_modules/**/*.yml

@@ -1,0 +1,191 @@
+{
+  "description": "Execute Ansible role: grafana",
+  "input_method": "stdin",
+  "parameters": {
+    "distrovars": {
+      "description": "Ansible variable 'distrovars' (string)",
+      "type": "String",
+      "default": "{{ lookup('first_found', params, errors='ignore') }}"
+    },
+    "params": {
+      "description": "Ansible variable 'params' (dict)",
+      "type": "Hash",
+      "default": {
+        "skip": true,
+        "files": [
+          "{{ ansible_facts['distribution'] | lower }}-{{ ansible_facts['distribution_version'] | lower }}.yml",
+          "{{ ansible_facts['distribution'] | lower }}-{{ ansible_facts['distribution_major_version'] | lower }}.yml",
+          "{{ ansible_facts['os_family'] | lower }}-{{ ansible_facts['distribution_major_version'] | lower }}.yml",
+          "{{ ansible_facts['distribution'] | lower }}.yml",
+          "{{ ansible_facts['os_family'] | lower }}.yml"
+        ],
+        "paths": [
+          "vars/distro"
+        ]
+      }
+    },
+    "grafana_version": {
+      "description": "Ansible variable 'grafana_version' (string)",
+      "type": "String",
+      "default": "latest"
+    },
+    "grafana_manage_repo": {
+      "description": "Ansible variable 'grafana_manage_repo' (boolean)",
+      "type": "Boolean",
+      "default": true
+    },
+    "grafana_yum_repo": {
+      "description": "Ansible variable 'grafana_yum_repo' (string)",
+      "type": "String",
+      "default": "https://packages.grafana.com/oss/rpm"
+    },
+    "grafana_yum_key": {
+      "description": "Ansible variable 'grafana_yum_key' (string)",
+      "type": "String",
+      "default": "https://packages.grafana.com/gpg.key"
+    },
+    "grafana_rhsm_subscription": {
+      "description": "Ansible variable 'grafana_rhsm_subscription' (string)",
+      "type": "String",
+      "default": ""
+    },
+    "grafana_rhsm_repo": {
+      "description": "Ansible variable 'grafana_rhsm_repo' (string)",
+      "type": "String",
+      "default": ""
+    },
+    "grafana_apt_release_channel": {
+      "description": "Ansible variable 'grafana_apt_release_channel' (string)",
+      "type": "String",
+      "default": "stable"
+    },
+    "grafana_apt_arch": {
+      "description": "Ansible variable 'grafana_apt_arch' (string)",
+      "type": "String",
+      "default": "{{ 'arm64' if ansible_facts['architecture'] == 'aarch64' else 'amd64' }}"
+    },
+    "grafana_apt_repo": {
+      "description": "Ansible variable 'grafana_apt_repo' (string)",
+      "type": "String",
+      "default": "deb [arch={{ grafana_apt_arch }} signed-by=/usr/share/keyrings/grafana.asc] https://apt.grafana.com/ {{ grafana_apt_release_channel }} main"
+    },
+    "grafana_apt_key": {
+      "description": "Ansible variable 'grafana_apt_key' (string)",
+      "type": "String",
+      "default": "https://apt.grafana.com/gpg.key"
+    },
+    "grafana_use_provisioning": {
+      "description": "Ansible variable 'grafana_use_provisioning' (boolean)",
+      "type": "Boolean",
+      "default": true
+    },
+    "grafana_provisioning_synced": {
+      "description": "Ansible variable 'grafana_provisioning_synced' (boolean)",
+      "type": "Boolean",
+      "default": false
+    },
+    "grafana_provisioning_dashboards_from_file_structure": {
+      "description": "Ansible variable 'grafana_provisioning_dashboards_from_file_structure' (boolean)",
+      "type": "Boolean",
+      "default": false
+    },
+    "grafana_cap_net_bind_service": {
+      "description": "Ansible variable 'grafana_cap_net_bind_service' (boolean)",
+      "type": "Boolean",
+      "default": false
+    },
+    "grafana_ini_default": {
+      "description": "Ansible variable 'grafana_ini_default' (dict)",
+      "type": "Hash",
+      "default": {
+        "instance_name": "{{ ansible_facts['fqdn'] | default(ansible_host) | default(inventory_hostname) }}",
+        "paths": {
+          "logs": "/var/log/grafana",
+          "data": "/var/lib/grafana"
+        },
+        "server": {
+          "http_addr": "0.0.0.0",
+          "http_port": 3000,
+          "domain": "{{ ansible_facts['fqdn'] | default(ansible_host) | default('localhost') }}",
+          "protocol": "http",
+          "enforce_domain": false,
+          "socket": "",
+          "cert_key": "",
+          "cert_file": "",
+          "enable_gzip": false,
+          "static_root_path": "public",
+          "router_logging": false,
+          "serve_from_sub_path": false
+        },
+        "security": {
+          "admin_user": "admin",
+          "admin_password": ""
+        },
+        "database": {
+          "type": "sqlite3"
+        },
+        "users": {
+          "allow_sign_up": false,
+          "auto_assign_org_role": "Viewer",
+          "default_theme": "dark"
+        },
+        "auth": {}
+      }
+    },
+    "grafana_api_url": {
+      "description": "Ansible variable 'grafana_api_url' (string)",
+      "type": "String",
+      "default": "{{ grafana_ini.server.root_url }}"
+    },
+    "grafana_ldap": {
+      "description": "Ansible variable 'grafana_ldap' (dict)",
+      "type": "Hash",
+      "default": {}
+    },
+    "grafana_plugins": {
+      "description": "Ansible variable 'grafana_plugins' (list)",
+      "type": "Array[Data]",
+      "default": []
+    },
+    "grafana_dashboards": {
+      "description": "Ansible variable 'grafana_dashboards' (list)",
+      "type": "Array[Data]",
+      "default": []
+    },
+    "grafana_dashboards_dir": {
+      "description": "Ansible variable 'grafana_dashboards_dir' (string)",
+      "type": "String",
+      "default": "dashboards"
+    },
+    "grafana_alert_notifications": {
+      "description": "Ansible variable 'grafana_alert_notifications' (list)",
+      "type": "Array[Data]",
+      "default": []
+    },
+    "grafana_alert_resources": {
+      "description": "Ansible variable 'grafana_alert_resources' (dict)",
+      "type": "Hash",
+      "default": {}
+    },
+    "grafana_datasources": {
+      "description": "Ansible variable 'grafana_datasources' (list)",
+      "type": "Array[Data]",
+      "default": []
+    },
+    "grafana_api_keys": {
+      "description": "Ansible variable 'grafana_api_keys' (list)",
+      "type": "Array[Data]",
+      "default": []
+    },
+    "grafana_api_keys_dir": {
+      "description": "Ansible variable 'grafana_api_keys_dir' (string)",
+      "type": "String",
+      "default": "{{ lookup('env', 'HOME') }}/grafana/keys"
+    },
+    "grafana_environment": {
+      "description": "Ansible variable 'grafana_environment' (dict)",
+      "type": "Hash",
+      "default": {}
+    }
+  }
+}

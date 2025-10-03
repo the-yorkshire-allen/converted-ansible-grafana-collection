@@ -1,0 +1,63 @@
+{
+  "description": "Execute Ansible role: mimir",
+  "input_method": "stdin",
+  "parameters": {
+    "mimir_version": {
+      "description": "Ansible variable 'mimir_version' (string)",
+      "type": "String",
+      "default": "latest"
+    },
+    "mimir_uninstall": {
+      "description": "Ansible variable 'mimir_uninstall' (boolean)",
+      "type": "Boolean",
+      "default": false
+    },
+    "mimir_download_url_rpm": {
+      "description": "Ansible variable 'mimir_download_url_rpm' (string)",
+      "type": "String",
+      "default": "https://github.com/grafana/mimir/releases/download/{{ mimir_version }}/{{ mimir_version }}_{{ __mimir_arch }}.rpm"
+    },
+    "mimir_download_url_deb": {
+      "description": "Ansible variable 'mimir_download_url_deb' (string)",
+      "type": "String",
+      "default": "https://github.com/grafana/mimir/releases/download/{{ mimir_version }}/{{ mimir_version }}_{{ __mimir_arch }}.deb"
+    },
+    "mimir_working_path": {
+      "description": "Ansible variable 'mimir_working_path' (string)",
+      "type": "String",
+      "default": "/var/lib/mimir"
+    },
+    "mimir_ruler_alert_path": {
+      "description": "Ansible variable 'mimir_ruler_alert_path' (string)",
+      "type": "String",
+      "default": "{{ mimir_working_path }}/ruler"
+    },
+    "arch_mapping": {
+      "description": "Ansible variable 'arch_mapping' (dict)",
+      "type": "Hash",
+      "default": {
+        "x86_64": "amd64",
+        "aarch64": "arm64",
+        "armv7l": "armhf",
+        "i386": "i386",
+        "ppc64le": "ppc64le"
+      }
+    },
+    "mimir_ruler": {
+      "description": "Ansible variable 'mimir_ruler' (dict)",
+      "type": "Hash",
+      "default": {
+        "rule_path": "{{ mimir_working_path }}/ruler",
+        "alertmanager_url": "http://127.0.0.1:{{ mimir_http_listen_port }}/alertmanager"
+      }
+    },
+    "mimir_alertmanager": {
+      "description": "Ansible variable 'mimir_alertmanager' (dict)",
+      "type": "Hash",
+      "default": {
+        "data_dir": "{{ mimir_working_path }}/alertmanager",
+        "external_url": "http://localhost:{{ mimir_http_listen_port }}/alertmanager"
+      }
+    }
+  }
+}

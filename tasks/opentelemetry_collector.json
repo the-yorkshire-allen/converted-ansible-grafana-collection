@@ -1,0 +1,112 @@
+{
+  "description": "Execute Ansible role: opentelemetry_collector",
+  "input_method": "stdin",
+  "parameters": {
+    "otel_collector_version": {
+      "description": "Ansible variable 'otel_collector_version' (string)",
+      "type": "String",
+      "default": "0.90.1"
+    },
+    "otel_collector_binary_url": {
+      "description": "Ansible variable 'otel_collector_binary_url' (string)",
+      "type": "String",
+      "default": "https://github.com/open-telemetry/opentelemetry-collector-releases/releases/download/v{{ otel_collector_version }}/{% if otel_collector_type == 'contrib' %}otelcol-contrib_{{ otel_collector_version }}_linux_{{ otel_collector_arch }}{% else %}otelcol_{{ otel_collector_version }}_linux_{{ otel_collector_arch }}{% endif %}.tar.gz"
+    },
+    "otel_collector_latest_url": {
+      "description": "Ansible variable 'otel_collector_latest_url' (string)",
+      "type": "String",
+      "default": "https://api.github.com/repos/open-telemetry/opentelemetry-collector-releases/releases/latest"
+    },
+    "arch_mapping": {
+      "description": "Ansible variable 'arch_mapping' (dict)",
+      "type": "Hash",
+      "default": {
+        "x86_64": "amd64",
+        "aarch64": "arm64",
+        "armv7l": "armhf",
+        "i386": "i386",
+        "ppc64le": "ppc64le"
+      }
+    },
+    "otel_collector_arch": {
+      "description": "Ansible variable 'otel_collector_arch' (string)",
+      "type": "String",
+      "default": "{{ arch_mapping[ansible_facts['architecture']] | default('amd64') }}"
+    },
+    "otel_collector_service_name": {
+      "description": "Ansible variable 'otel_collector_service_name' (string)",
+      "type": "String",
+      "default": "otel-collector"
+    },
+    "otel_collector_type": {
+      "description": "Ansible variable 'otel_collector_type' (string)",
+      "type": "String",
+      "default": "contrib"
+    },
+    "otel_collector_executable": {
+      "description": "Ansible variable 'otel_collector_executable' (string)",
+      "type": "String",
+      "default": "{% if otel_collector_type == 'contrib' %}otelcol-contrib{% else %}otelcol{% endif %}"
+    },
+    "otel_collector_installation_dir": {
+      "description": "Ansible variable 'otel_collector_installation_dir' (string)",
+      "type": "String",
+      "default": "/etc/otel-collector"
+    },
+    "otel_collector_config_dir": {
+      "description": "Ansible variable 'otel_collector_config_dir' (string)",
+      "type": "String",
+      "default": "/etc/otel-collector"
+    },
+    "otel_collector_config_file": {
+      "description": "Ansible variable 'otel_collector_config_file' (string)",
+      "type": "String",
+      "default": "config.yaml"
+    },
+    "otel_collector_service_user": {
+      "description": "Ansible variable 'otel_collector_service_user' (string)",
+      "type": "String",
+      "default": "otel"
+    },
+    "otel_collector_service_group": {
+      "description": "Ansible variable 'otel_collector_service_group' (string)",
+      "type": "String",
+      "default": "otel"
+    },
+    "otel_collector_service_statedirectory": {
+      "description": "Ansible variable 'otel_collector_service_statedirectory' (string)",
+      "type": "String",
+      "default": "otel-collector"
+    },
+    "otel_collector_receivers": {
+      "description": "Ansible variable 'otel_collector_receivers' (string)",
+      "type": "String",
+      "default": ""
+    },
+    "otel_collector_exporters": {
+      "description": "Ansible variable 'otel_collector_exporters' (string)",
+      "type": "String",
+      "default": ""
+    },
+    "otel_collector_processors": {
+      "description": "Ansible variable 'otel_collector_processors' (string)",
+      "type": "String",
+      "default": ""
+    },
+    "otel_collector_extensions": {
+      "description": "Ansible variable 'otel_collector_extensions' (string)",
+      "type": "String",
+      "default": ""
+    },
+    "otel_collector_service": {
+      "description": "Ansible variable 'otel_collector_service' (string)",
+      "type": "String",
+      "default": ""
+    },
+    "otel_collector_connectors": {
+      "description": "Ansible variable 'otel_collector_connectors' (string)",
+      "type": "String",
+      "default": ""
+    }
+  }
+}

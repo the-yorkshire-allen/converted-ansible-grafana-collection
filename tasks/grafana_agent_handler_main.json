@@ -1,0 +1,5 @@
+{
+  "description": "Execute handler 'main' for role grafana_agent",
+  "input_method": "stdin",
+  "parameters": {}
+}

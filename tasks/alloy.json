@@ -1,0 +1,66 @@
+{
+  "description": "Execute Ansible role: alloy",
+  "input_method": "stdin",
+  "parameters": {
+    "alloy_version": {
+      "description": "Ansible variable 'alloy_version' (string)",
+      "type": "String",
+      "default": "latest"
+    },
+    "alloy_uninstall": {
+      "description": "Ansible variable 'alloy_uninstall' (boolean)",
+      "type": "Boolean",
+      "default": false
+    },
+    "alloy_expose_port": {
+      "description": "Ansible variable 'alloy_expose_port' (boolean)",
+      "type": "Boolean",
+      "default": false
+    },
+    "alloy_github_api_url": {
+      "description": "Ansible variable 'alloy_github_api_url' (string)",
+      "type": "String",
+      "default": "https://api.github.com/repos/grafana/alloy/releases/latest"
+    },
+    "alloy_download_url_rpm": {
+      "description": "Ansible variable 'alloy_download_url_rpm' (string)",
+      "type": "String",
+      "default": "https://github.com/grafana/alloy/releases/download/v{{ alloy_version }}/alloy-{{ alloy_version }}-1.{{ __alloy_arch }}.rpm"
+    },
+    "alloy_download_url_deb": {
+      "description": "Ansible variable 'alloy_download_url_deb' (string)",
+      "type": "String",
+      "default": "https://github.com/grafana/alloy/releases/download/v{{ alloy_version }}/alloy-{{ alloy_version }}-1.{{ __alloy_arch }}.deb"
+    },
+    "alloy_readiness_check_use_https": {
+      "description": "Ansible variable 'alloy_readiness_check_use_https' (boolean)",
+      "type": "Boolean",
+      "default": false
+    },
+    "alloy_readiness_check_use_proxy": {
+      "description": "Ansible variable 'alloy_readiness_check_use_proxy' (boolean)",
+      "type": "Boolean",
+      "default": true
+    },
+    "alloy_user_groups": {
+      "description": "Ansible variable 'alloy_user_groups' (list)",
+      "type": "Array[Data]",
+      "default": []
+    },
+    "alloy_env_file_vars": {
+      "description": "Ansible variable 'alloy_env_file_vars' (dict)",
+      "type": "Hash",
+      "default": {}
+    },
+    "alloy_systemd_override": {
+      "description": "Ansible variable 'alloy_systemd_override' (dict)",
+      "type": "Hash",
+      "default": {}
+    },
+    "alloy_config": {
+      "description": "Ansible variable 'alloy_config' (dict)",
+      "type": "Hash",
+      "default": {}
+    }
+  }
+}

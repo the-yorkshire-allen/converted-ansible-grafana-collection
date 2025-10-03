@@ -1,0 +1,152 @@
+{
+  "description": "Execute Ansible role: tempo",
+  "input_method": "stdin",
+  "parameters": {
+    "tempo_version": {
+      "description": "Ansible variable 'tempo_version' (string)",
+      "type": "String",
+      "default": "latest"
+    },
+    "tempo_uninstall": {
+      "description": "Ansible variable 'tempo_uninstall' (boolean)",
+      "type": "Boolean",
+      "default": false
+    },
+    "tempo_download_url_rpm": {
+      "description": "Ansible variable 'tempo_download_url_rpm' (string)",
+      "type": "String",
+      "default": "https://github.com/grafana/tempo/releases/download/v{{ tempo_version }}/tempo_{{ tempo_version }}_linux_{{ __tempo_arch }}.rpm"
+    },
+    "tempo_download_url_deb": {
+      "description": "Ansible variable 'tempo_download_url_deb' (string)",
+      "type": "String",
+      "default": "https://github.com/grafana/tempo/releases/download/v{{ tempo_version }}/tempo_{{ tempo_version }}_linux_{{ __tempo_arch }}.deb"
+    },
+    "tempo_working_path": {
+      "description": "Ansible variable 'tempo_working_path' (string)",
+      "type": "String",
+      "default": "/var/lib/tempo"
+    },
+    "tempo_http_listen_port": {
+      "description": "Ansible variable 'tempo_http_listen_port' (integer)",
+      "type": "Integer",
+      "default": 3200
+    },
+    "tempo_http_listen_address": {
+      "description": "Ansible variable 'tempo_http_listen_address' (string)",
+      "type": "String",
+      "default": "0.0.0.0"
+    },
+    "tempo_log_level": {
+      "description": "Ansible variable 'tempo_log_level' (string)",
+      "type": "String",
+      "default": "warn"
+    },
+    "tempo_report_usage": {
+      "description": "Ansible variable 'tempo_report_usage' (boolean)",
+      "type": "Boolean",
+      "default": true
+    },
+    "tempo_multitenancy_enabled": {
+      "description": "Ansible variable 'tempo_multitenancy_enabled' (boolean)",
+      "type": "Boolean",
+      "default": false
+    },
+    "tempo_server": {
+      "description": "Ansible variable 'tempo_server' (dict)",
+      "type": "Hash",
+      "default": {
+        "http_listen_port": "{{ tempo_http_listen_port }}",
+        "http_listen_address": "{{ tempo_http_listen_address }}",
+        "log_level": "{{ tempo_log_level }}"
+      }
+    },
+    "tempo_query_frontend": {
+      "description": "Ansible variable 'tempo_query_frontend' (dict)",
+      "type": "Hash",
+      "default": {
+        "search": {
+          "duration_slo": "5s",
+          "throughput_bytes_slo": 1073741824.0,
+          "metadata_slo": {
+            "duration_slo": "5s",
+            "throughput_bytes_slo": 1073741824.0
+          }
+        },
+        "trace_by_id": {
+          "duration_slo": "5s"
+        }
+      }
+    },
+    "tempo_distributor": {
+      "description": "Ansible variable 'tempo_distributor' (dict)",
+      "type": "Hash",
+      "default": {
+        "receivers": {
+          "otlp": {
+            "protocols": {
+              "grpc": {
+                "endpoint": "{{ tempo_http_listen_address }}:4317"
+              }
+            }
+          }
+        }
+      }
+    },
+    "tempo_metrics_generator": {
+      "description": "Ansible variable 'tempo_metrics_generator' (dict)",
+      "type": "Hash",
+      "default": {
+        "registry": {
+          "external_labels": {
+            "source": "tempo",
+            "cluster": "docker-compose"
+          }
+        },
+        "storage": {
+          "path": "{{ tempo_working_path }}/generator/wal",
+          "remote_write": [
+            {
+              "url": "http://prometheus:9090/api/v1/write",
+              "send_exemplars": true
+            }
+          ]
+        },
+        "traces_storage": {
+          "path": "{{ tempo_working_path }}/generator/traces"
+        }
+      }
+    },
+    "tempo_storage": {
+      "description": "Ansible variable 'tempo_storage' (dict)",
+      "type": "Hash",
+      "default": {
+        "trace": {
+          "backend": "local",
+          "wal": {
+            "path": "{{ tempo_working_path }}/wal"
+          },
+          "local": {
+            "path": "{{ tempo_working_path }}/blocks"
+          }
+        }
+      }
+    },
+    "tempo_overrides": {
+      "description": "Ansible variable 'tempo_overrides' (dict)",
+      "type": "Hash",
+      "default": {
+        "defaults": {
+          "metrics_generator": {
+            "processors": [
+              "service-graphs",
+              "span-metrics",
+              "local-blocks"
+            ],
+            "generate_native_histograms": "both"
+          }
+        }
+      }
+    }
+  }
+}

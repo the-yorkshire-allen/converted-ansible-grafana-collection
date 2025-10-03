@@ -1,0 +1,32 @@
+{
+  "name": "test-paw_grafana_grafana",
+  "version": "1.0.0",
+  "author": "test",
+  "summary": "Ansible collection to manage Grafana resources",
+  "license": "GPL-3.0-or-later",
+  "source": "https://github.com/grafana/grafana-ansible-collection",
+  "dependencies": [
+    {
+      "name": "puppetansiblewrapper-puppet_ansible_executor",
+      "version_requirement": ">= 1.0.0 < 2.0.0"
+    }
+  ],
+  "operatingsystem_support": [],
+  "requirements": [
+    {
+      "name": "puppet",
+      "version_requirement": ">= 7.24 < 9.0.0"
+    }
+  ],
+  "collection_namespace": "grafana",
+  "collection_name": "grafana",
+  "collection_version": "6.0.4",
+  "collection_dependencies": {
+    "community.general": ">=8.2.0",
+    "community.grafana": ">=1.5.4",
+    "ansible.posix": ">=1.5.4"
+  },
+  "pdk-version": "3.4.0",
+  "template-url": "https://github.com/puppetlabs/pdk-templates#3.4.0",
+  "template-ref": "tags/3.4.0-0-gd3cc13f"
+}
